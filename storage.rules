@@ -35,6 +35,16 @@ service firebase.storage {
       allow delete: if canGrade();
     }
 
+    // Pretrip photos live under pretrips/<reportId>/<photo>.jpg — any assigned
+    // role can upload (everyone who drives does pretrips).
+    match /pretrips/{reportId}/{photo} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && role() != "none" && role() != "unassigned"
+                            && request.resource.size < 10 * 1024 * 1024
+                            && request.resource.contentType.matches('image/.*');
+      allow delete: if signedIn() && role() != "none" && role() != "unassigned";
+    }
+
     // Anything not matched above is denied.
   }
 }

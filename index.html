@@ -408,6 +408,50 @@
   .pw-toggle{position:absolute; right:8px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:var(--turf); font-weight:700; font-size:13px; cursor:pointer; font-family:inherit; padding:6px 8px;}
   .auth-error.ok{background:var(--turf-light); color:var(--turf);}
   .logged-by{font-size:12px; color:var(--ink-soft); margin-top:8px;}
+  /* ---------- Pretrip inspection ---------- */
+  .maint-btn.pretrip-btn{border-color:var(--hauler); background:var(--hauler); color:#fff;}
+  .maint-btn.pretrip-btn:active{background:#263D52;}
+  .maint-btn.pretrip-btn.done{background:var(--hauler-light); border-color:var(--hauler-light); color:var(--hauler);}
+  .pt-last{background:var(--hauler-light); color:var(--hauler); border-radius:10px; padding:10px 12px; font-size:13.5px; font-weight:650; margin-bottom:14px;}
+  .pt-progress{position:sticky; top:56px; z-index:1; background:var(--cream); padding:8px 0 10px; font-size:13px; font-weight:700; color:var(--ink-soft);}
+  .pt-bar{height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:6px;}
+  .pt-bar > div{height:100%; background:var(--turf-accent); width:0; transition:width .2s;}
+  .pt-sec{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 12px 6px; margin-bottom:12px;}
+  .pt-sec-head{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0 6px; border-bottom:1px solid var(--line);}
+  .pt-sec-head h4{margin:0; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--soil);}
+  .pt-allok{border:1.5px solid var(--turf); background:transparent; color:var(--turf); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:750; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .pt-item{padding:9px 0; border-bottom:1px solid #EFEAE0;}
+  .pt-item:last-child{border-bottom:none;}
+  .pt-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .pt-label{font-size:14.5px; font-weight:600; line-height:1.3; min-width:0;}
+  .pt-btns{display:flex; gap:5px; flex-shrink:0;}
+  .pt-btn{border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); border-radius:8px; padding:7px 0; width:48px; font-size:12.5px; font-weight:750; cursor:pointer; font-family:inherit;}
+  .pt-item[data-s="ok"] .pt-btn[data-pts="ok"]{background:var(--turf); border-color:var(--turf); color:#fff;}
+  .pt-item[data-s="fail"] .pt-btn[data-pts="fail"]{background:var(--warn); border-color:var(--warn); color:#fff;}
+  .pt-item[data-s="na"] .pt-btn[data-pts="na"]{background:var(--ink-soft); border-color:var(--ink-soft); color:#fff;}
+  .pt-item[data-s="fail"]{background:var(--warn-light); margin:0 -12px; padding:9px 12px;}
+  .pt-note{display:none; width:100%; margin-top:8px; padding:10px 11px; border-radius:9px; border:1.5px solid #E9C2A6; font-size:15px; font-family:inherit; background:var(--card); color:var(--ink);}
+  .pt-item[data-s="fail"] .pt-note{display:block;}
+  .pt-item.missing .pt-label{color:var(--warn);}
+  .pt-safe-row{display:flex; gap:8px;}
+  .pt-safe-btn{flex:1; border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); border-radius:10px; padding:12px 8px; font-size:14px; font-weight:750; cursor:pointer; font-family:inherit; line-height:1.25;}
+  .pt-safe-btn.active[data-safe="yes"]{background:var(--turf); border-color:var(--turf); color:#fff;}
+  .pt-safe-btn.active[data-safe="no"]{background:var(--warn); border-color:var(--warn); color:#fff;}
+  .pt-certify{display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.4; margin-bottom:16px;}
+  .pt-certify input{width:22px; height:22px; flex-shrink:0; margin-top:1px; accent-color:var(--turf);}
+  .pill.pt-pass{background:var(--turf-light); color:var(--turf);}
+  .pill.pt-fail{background:var(--warn-light); color:var(--warn);}
+  .pill.pt-unsafe{background:var(--warn); color:#fff;}
+  .pill.pt-reviewed{background:var(--hauler-light); color:var(--hauler);}
+  .job-card.pt-flag{border-left:4px solid var(--warn);}
+  .pt-fail-list{margin:0 0 14px; padding:0; list-style:none;}
+  .pt-fail-list li{background:var(--warn-light); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:14px;}
+  .pt-fail-list li b{color:var(--warn); display:block;}
+  .pt-all details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:14px;}
+  .pt-all summary{font-weight:700; cursor:pointer; font-size:14px;}
+  .pt-all .r{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; border-bottom:1px solid #EFEAE0;}
+  .pt-all .r:last-child{border-bottom:none;}
+  .pt-all .s-ok{color:var(--turf); font-weight:750;} .pt-all .s-fail{color:var(--warn); font-weight:750;} .pt-all .s-na{color:var(--ink-soft); font-weight:700;}
 </style>
 </head>
 <body>
@@ -476,6 +520,7 @@
       <button class="maint-btn grass-add-btn" id="btn-add-moved-sod" style="display:none;">🌱 Add New Moved Sod</button>
       <button class="maint-btn history-btn" id="btn-grass-history" style="display:none;">📋 Grass History</button>
       <button class="maint-btn billed-btn" id="btn-billed-tab" style="display:none;">🧾 Billed</button>
+      <button class="maint-btn pretrip-btn" id="btn-pretrip" style="display:none;">🚚 Pretrip</button>
       <button class="maint-btn" id="btn-maint-request">🔧 Maintenance Request</button>
     </div>
   </header>
@@ -538,6 +583,7 @@
         <button class="subtab-btn active" data-shopview="parts" id="shoptab-parts">🧰 Parts</button>
         <button class="subtab-btn" data-shopview="fleet" id="shoptab-fleet">🚛 Fleet</button>
         <button class="subtab-btn" data-shopview="requests" id="shoptab-requests">🔧 Requests</button>
+        <button class="subtab-btn" data-shopview="pretrips" id="shoptab-pretrips">📋 Pretrips</button>
       </div>
       <div id="shop-parts" class="shop-view">
         <div class="fab-row">
@@ -567,6 +613,21 @@
           <input id="req-search" placeholder="Search by machine, unit #, VIN, or symptoms">
         </div>
         <div id="request-list"></div>
+      </div>
+      <div id="shop-pretrips" class="shop-view" style="display:none;">
+        <div class="subtabs" id="pt-filter-tabs">
+          <button class="subtab-btn active" data-ptfilter="review" id="pttab-review">Needs Review</button>
+          <button class="subtab-btn" data-ptfilter="today" id="pttab-today">Today</button>
+          <button class="subtab-btn" data-ptfilter="all" id="pttab-all">All</button>
+        </div>
+        <div class="fab-row" id="pt-export-row">
+          <button class="btn btn-ghost btn-block" id="btn-export-pretrips">⬇ Export Pretrips CSV</button>
+        </div>
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="pt-search" placeholder="Search by truck, unit #, or driver">
+        </div>
+        <div id="pretrip-list"></div>
       </div>
     </section>
 
@@ -929,6 +990,73 @@
   </div>
 </div>
 
+<div class="sheet-backdrop" id="pretrip-sheet-backdrop"></div>
+<div class="sheet" id="pretrip-sheet">
+  <div class="sheet-header"><h2>Pretrip Inspection</h2><button class="close-x" id="pretrip-sheet-close">✕</button></div>
+  <div class="sheet-body">
+    <div id="pt-last" class="pt-last" style="display:none;"></div>
+    <div class="field">
+      <label>What are you driving today? *</label>
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-pttype="truck" id="pt-type-truck">🚛 Truck</button>
+        <button type="button" class="subtab-btn" data-pttype="equipment" id="pt-type-equipment">🚜 Equipment</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Pick it from the fleet list</label>
+      <select id="pt-vehicle"></select>
+      <div class="hint">Not on the list? Choose “Not listed — I'll type it in.”</div>
+    </div>
+    <div class="field"><label>Truck / machine name *</label><input id="pt-name" placeholder="e.g. Truck 12, Donkey 3"></div>
+    <div class="field-row">
+      <div class="field"><label>Unit #</label><input id="pt-unit" placeholder="Optional"></div>
+      <div class="field"><label id="pt-meter-lbl">Odometer (miles) *</label><input id="pt-meter" type="number" inputmode="decimal" step="any" placeholder="Required"></div>
+    </div>
+    <div class="field" id="pt-trailer-field">
+      <label>Pulling a trailer today?</label>
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-pttrailer="no" id="pt-trailer-no">No trailer</button>
+        <button type="button" class="subtab-btn" data-pttrailer="yes" id="pt-trailer-yes">Yes — trailer</button>
+      </div>
+      <input id="pt-trailer-name" placeholder="Which trailer? (e.g. Gooseneck 2)" style="display:none; margin-top:8px;">
+    </div>
+
+    <div class="pt-progress" id="pt-progress"><span id="pt-progress-txt">0 of 0 checked</span><div class="pt-bar"><div id="pt-progress-bar"></div></div></div>
+    <div class="hint" style="margin:-2px 0 10px;">Walk around and check each item. Tap <b>OK</b>, <b>Fail</b>, or <b>N/A</b>. A fail needs a short note on what's wrong.</div>
+    <div id="pt-checklist"></div>
+
+    <div class="field">
+      <label>Photos of any problems</label>
+      <div class="photo-grid" id="pt-photo-grid">
+        <label class="add-photo-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add
+          <input type="file" accept="image/*" multiple id="pt-photo-input" style="display:none;">
+        </label>
+      </div>
+      <div class="hint">Optional. Wait for the spinner to finish before submitting.</div>
+    </div>
+    <div class="field"><label>Other notes</label><textarea id="pt-notes" placeholder="Anything else the shop should know (optional)"></textarea></div>
+
+    <div class="field">
+      <label>Is it safe to drive? *</label>
+      <div class="pt-safe-row">
+        <button type="button" class="pt-safe-btn" data-safe="yes">✓ Safe to operate</button>
+        <button type="button" class="pt-safe-btn" data-safe="no">✕ NOT safe —<br>don't drive it</button>
+      </div>
+    </div>
+    <div class="field"><label>Your name (signature) *</label><input id="pt-sign" placeholder="Type your full name"></div>
+    <label class="pt-certify"><input type="checkbox" id="pt-certify"><span>I inspected this vehicle myself today and this report is accurate.</span></label>
+    <button class="btn btn-primary btn-block" id="btn-save-pretrip">Submit Pretrip</button>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="pt-detail-backdrop"></div>
+<div class="sheet" id="pt-detail-sheet">
+  <div class="sheet-header"><h2 id="pt-detail-title">Pretrip</h2><button class="close-x" id="pt-detail-close">✕</button></div>
+  <div class="sheet-body" id="pt-detail-body"></div>
+</div>
+
 <div class="lightbox" id="lightbox"><button class="lb-close" id="lb-close">✕</button><img id="lb-img" src=""></div>
 <div class="copy-toast" id="copy-toast">Copied to clipboard</div>
 
@@ -1001,6 +1129,8 @@
     usePins:    () => currentRole !== "grader",  // everyone except graders sees Pins
     // Maintenance requests: Technicians, Drivers, Mechanics and Managers.
     requestMaint: () => ["manager","technician","mechanic","driver"].indexOf(currentRole) >= 0,
+    // Pretrip inspections: anyone who drives — every assigned role.
+    pretrip: () => ["manager","technician","mechanic","driver","semi","grader"].indexOf(currentRole) >= 0,
     isMechanic: () => currentRole === "mechanic",
     isManager:  () => currentRole === "manager"
   };
@@ -1140,9 +1270,11 @@
     if (can.manageJobs()) loadJobs();
     if (can.manageDrops()) loadDrops();
     loadPins(); // available to every signed-in role
-    if (can.useShop()){ loadParts(); loadVehicles(); loadServices(); loadMaintRequests(); }
-    // Non-shop crew still need the fleet list to pick a machine on a request.
-    else if (can.requestMaint()) loadVehicles();
+    if (can.useShop()){ loadParts(); loadVehicles(); loadServices(); loadMaintRequests(); loadPretrips(); }
+    // Non-shop crew still need the fleet list to pick a machine on a request
+    // or a pretrip.
+    else if (can.requestMaint() || can.pretrip()) loadVehicles();
+    if (can.pretrip()) loadMyPretrips();
     if (can.grade()) loadGradeTasks();
   }
 
@@ -1292,6 +1424,7 @@
       document.getElementById("shop-parts").style.display = view === "parts" ? "" : "none";
       document.getElementById("shop-fleet").style.display = view === "fleet" ? "" : "none";
       document.getElementById("shop-requests").style.display = view === "requests" ? "" : "none";
+      document.getElementById("shop-pretrips").style.display = view === "pretrips" ? "" : "none";
     });
   });
 
@@ -1318,7 +1451,8 @@
     // The standalone button bar: Maintenance Request (Techs, Drivers, Mechanics,
     // Managers) and Add New Moved Sod (Drivers, Managers — Move Grass tab only).
     document.getElementById("btn-maint-request").style.display = can.requestMaint() ? "inline-flex" : "none";
-    document.getElementById("maint-bar").style.display = (can.requestMaint() || can.moveGrass()) ? "flex" : "none";
+    document.getElementById("btn-pretrip").style.display = can.pretrip() ? "inline-flex" : "none";
+    document.getElementById("maint-bar").style.display = (can.requestMaint() || can.moveGrass() || can.pretrip()) ? "flex" : "none";
 
     // Only managers get Upcoming / Completed sub-tabs and the exports.
     // Measured is available to the whole crew (they do the measuring).
@@ -2759,15 +2893,21 @@
     currentServiceVehicle = v;
     const body = document.getElementById("vehicle-detail-body");
     const records = servicesForVehicle(v.id);
+    const pts = pretripsForVehicle(v);
     body.innerHTML = `
       ${vehicleSummaryHtml(v)}
       <button class="btn btn-primary btn-block" id="btn-log-service">＋ Log Service</button>
       <div class="section-lbl">Service history (${records.length})</div>
       ${records.length ? records.map(serviceRecordHtml).join("") : `<div class="hint">No service logged yet.</div>`}
+      <div class="section-lbl">Recent pretrips (${pts.length})</div>
+      ${pts.length ? pts.slice(0,8).map(ptCardHtml).join("") : `<div class="hint">No pretrips on this one yet.</div>`}
       <div class="action-row" style="margin-top:18px;"><button class="btn btn-ghost btn-block" id="btn-edit-vehicle">Edit vehicle details</button></div>
     `;
     body.querySelector("#btn-log-service").addEventListener("click", () => { closeVehicleDetail(); openServiceSheet(v, null); });
     body.querySelector("#btn-edit-vehicle").addEventListener("click", () => { closeVehicleDetail(); openVehicleSheet(v); });
+    body.querySelectorAll("[data-ptid]").forEach(el => el.addEventListener("click", () => {
+      const r = ptCache.find(x => x.id === el.dataset.ptid); if (r){ closeVehicleDetail(); openPtDetail(r); }
+    }));
     body.querySelectorAll("[data-svedit]").forEach(el => el.addEventListener("click", () => {
       const rec = serviceCache.find(s => s.id === el.dataset.svedit); if (rec){ closeVehicleDetail(); openServiceSheet(v, rec); }
     }));
@@ -3979,10 +4119,8 @@
     document.getElementById("reqtab-done").textContent  = "Done";
     document.getElementById("shoptab-requests").textContent = "🔧 Requests" + (open.length ? " (" + open.length + ")" : "");
     // A badge on the Shop tab itself so a down machine is impossible to miss.
-    const badge = document.getElementById("shop-tab-badge");
-    badge.textContent = open.length ? String(open.length) : "";
-    badge.classList.toggle("hidden-by-role", !open.length);
-    badge.style.background = down ? "var(--warn)" : "var(--hauler)";
+    // (Also counts pretrips with failed items waiting on review.)
+    updateShopBadge();
   }
 
   document.querySelectorAll("[data-reqfilter]").forEach(btn => btn.addEventListener("click", () => {
@@ -4111,6 +4249,591 @@
     try{ await db.collection("maintenanceRequests").doc(reqId).update(changes); }
     catch(err){ console.error(err); alert("Couldn't update — check your connection and try again."); return; }
     closeReqDetail(); await loadMaintRequests(); showToast(toast);
+  }
+
+  // ==================================================
+  // PRETRIP INSPECTIONS
+  // Anyone who drives fills one out before rolling out: pick the truck or
+  // machine, walk the checklist (OK / Fail / N/A), sign, submit. Reports
+  // live in the "pretrips" collection. Failed items are only RECORDED —
+  // they don't auto-file a maintenance request. The shop reviews flagged
+  // reports under Shop → Pretrips and on each vehicle's history.
+  // ==================================================
+  const PT_CHECKLISTS = {
+    truck: [
+      { sec: "Engine & fluids", items: [
+        ["oil","Engine oil level"], ["coolant","Coolant level"],
+        ["fluids","Power steering / trans / brake fluid"], ["washer","Washer fluid"],
+        ["leaks","No leaks under the truck"], ["belts","Belts & hoses (no cracks or fraying)"] ]},
+      { sec: "In the cab", items: [
+        ["gauges","Gauges & warning lights"], ["horn","Horn"], ["wipers","Wipers & washers"],
+        ["glass","Windshield & windows (no cracks in view)"], ["mirrors","Mirrors clean & adjusted"],
+        ["seatbelt","Seat belt"], ["defrost","Heater / defroster"], ["steering","Steering (no excess play)"] ]},
+      { sec: "Lights", items: [
+        ["headlights","Headlights (high & low)"], ["turns","Turn signals (front & rear)"],
+        ["brakelights","Brake lights"], ["markers","Tail / clearance / marker lights"],
+        ["hazards","Hazard flashers"], ["backup","Reverse lights / backup alarm"] ]},
+      { sec: "Brakes", items: [
+        ["service","Service brakes feel firm"], ["parking","Parking brake holds"],
+        ["air","Air pressure builds, no air leaks (air brakes)"] ]},
+      { sec: "Tires & wheels", items: [
+        ["tread","Tread depth & inflation"], ["sidewalls","No cuts, bulges or flats"],
+        ["lugs","Lug nuts tight (no rust streaks)"], ["flaps","Mud flaps"] ]},
+      { sec: "Frame, bed & load", items: [
+        ["frame","Frame & suspension (springs, shocks)"], ["exhaust","Exhaust secure, no leaks"],
+        ["bed","Bed / deck condition"], ["straps","Straps, chains & binders"],
+        ["load","Load secured"], ["donkey","Forklift (Donkey) mount locked & secure"] ]},
+      { sec: "Safety gear & paperwork", items: [
+        ["extinguisher","Fire extinguisher charged"], ["triangles","Warning triangles / reflectors"],
+        ["papers","Registration & insurance card"] ]}
+    ],
+    trailer: { sec: "Trailer", items: [
+      ["hitch","Hitch / ball / pintle locked & pinned"], ["chains","Safety chains crossed & hooked"],
+      ["plug","Light plug connected, trailer lights work"], ["tbrakes","Trailer brakes & breakaway cable"],
+      ["ttires","Trailer tires & lug nuts"], ["ramps","Ramps / gate secured"] ]},
+    equipment: [
+      { sec: "Fluids", items: [
+        ["oil","Engine oil level"], ["hyd","Hydraulic oil level"], ["coolant","Coolant level"],
+        ["fuel","Fuel level"], ["leaks","No leaks (engine & hydraulics)"] ]},
+      { sec: "Hydraulics & attachments", items: [
+        ["hoses","Hydraulic hoses & fittings"], ["forks","Forks / attachment, pins & locks"],
+        ["mast","Mast, chains & rollers"], ["grease","Grease points serviced"] ]},
+      { sec: "Tires / tracks", items: [
+        ["tires","Tires / tracks condition & pressure"], ["lugs","Wheel nuts tight"] ]},
+      { sec: "Operator station", items: [
+        ["seatbelt","Seat belt & ROPS"], ["controls","Controls work & return to neutral"],
+        ["steering","Steering"], ["brakes","Brakes & parking brake"], ["gauges","Gauges & warning lights"] ]},
+      { sec: "Lights & safety", items: [
+        ["horn","Horn"], ["lights","Lights"], ["backup","Backup alarm"],
+        ["extinguisher","Fire extinguisher"], ["guards","Guards & shields in place"] ]}
+    ]
+  };
+  const PT_S_LABEL = { ok: "OK", fail: "FAIL", na: "N/A" };
+
+  let ptType = "truck";
+  let ptTrailer = false;
+  let ptAnswers = {};        // key -> { s: "ok"|"fail"|"na", note }
+  let ptSafe = null;         // true | false | null (not answered)
+  let ptPhotos = [];         // {id, url, storagePath, uploading}
+  let ptReportId = null;     // id reserved when the sheet opens (stable photo path)
+  let ptCache = [];          // all reports (shop roles)
+  let ptMine = [];           // this user's own reports
+  let currentPtFilter = "review";
+
+  const ptSheet = document.getElementById("pretrip-sheet");
+  const ptBackdrop = document.getElementById("pretrip-sheet-backdrop");
+  const ptDetailSheet = document.getElementById("pt-detail-sheet");
+  const ptDetailBackdrop = document.getElementById("pt-detail-backdrop");
+  const pretripListEl = document.getElementById("pretrip-list");
+
+  function closePretripSheet(){ ptBackdrop.classList.remove("show"); ptSheet.classList.remove("show"); }
+  document.getElementById("pretrip-sheet-close").addEventListener("click", closePretripSheet);
+  ptBackdrop.addEventListener("click", () => {
+    // A stray tap outside shouldn't throw away a half-done walkaround.
+    if (Object.keys(ptAnswers).length && !confirm("Close this pretrip? What you've checked so far will be lost.")) return;
+    closePretripSheet();
+  });
+  function closePtDetail(){ ptDetailBackdrop.classList.remove("show"); ptDetailSheet.classList.remove("show"); }
+  document.getElementById("pt-detail-close").addEventListener("click", closePtDetail);
+  ptDetailBackdrop.addEventListener("click", closePtDetail);
+
+  function ptDayKey(ts){
+    const d = new Date(ts || Date.now());
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function ptWhen(ts){
+    const d = new Date(ts);
+    const day = ptDayKey(ts) === ptDayKey() ? "Today" : d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    return day + " " + d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  }
+  function ptNeedsReview(r){ return (r.failCount > 0 || r.safeToOperate === false) && !r.reviewed; }
+
+  // The sections that apply right now (truck + optional trailer, or equipment).
+  function ptSections(){
+    if (ptType === "equipment") return PT_CHECKLISTS.equipment;
+    return ptTrailer ? PT_CHECKLISTS.truck.concat([PT_CHECKLISTS.trailer]) : PT_CHECKLISTS.truck;
+  }
+  function ptAllItems(){
+    const out = [];
+    ptSections().forEach(sec => sec.items.forEach(([k,label]) => out.push({ k, label, sec: sec.sec })));
+    return out;
+  }
+
+  function renderPtChecklist(){
+    const wrap = document.getElementById("pt-checklist");
+    wrap.innerHTML = ptSections().map((sec, si) => `
+      <div class="pt-sec">
+        <div class="pt-sec-head"><h4>${escapeHtml(sec.sec)}</h4><button type="button" class="pt-allok" data-ptallok="${si}">All OK</button></div>
+        ${sec.items.map(([k,label]) => {
+          const a = ptAnswers[k] || {};
+          return `<div class="pt-item" data-k="${k}" data-s="${a.s || ""}">
+            <div class="pt-row">
+              <div class="pt-label">${escapeHtml(label)}</div>
+              <div class="pt-btns">
+                <button type="button" class="pt-btn" data-pts="ok">OK</button>
+                <button type="button" class="pt-btn" data-pts="fail">Fail</button>
+                <button type="button" class="pt-btn" data-pts="na">N/A</button>
+              </div>
+            </div>
+            <input class="pt-note" data-ptnote="${k}" placeholder="What's wrong? (required)" value="${escapeHtml(a.note || "")}">
+          </div>`;
+        }).join("")}
+      </div>`).join("");
+    updatePtProgress();
+  }
+
+  function updatePtProgress(){
+    const items = ptAllItems();
+    const done = items.filter(i => ptAnswers[i.k] && ptAnswers[i.k].s).length;
+    const fails = items.filter(i => ptAnswers[i.k] && ptAnswers[i.k].s === "fail").length;
+    document.getElementById("pt-progress-txt").textContent =
+      done + " of " + items.length + " checked" + (fails ? " · " + fails + " failed" : "");
+    document.getElementById("pt-progress-bar").style.width = (items.length ? Math.round(done/items.length*100) : 0) + "%";
+  }
+
+  // One listener for the whole checklist, so the note box you're typing in
+  // never gets redrawn out from under you.
+  document.getElementById("pt-checklist").addEventListener("click", (e) => {
+    const allOk = e.target.closest("[data-ptallok]");
+    if (allOk){
+      const sec = ptSections()[parseInt(allOk.dataset.ptallok, 10)];
+      sec.items.forEach(([k]) => {
+        // Only fills the blanks — never overwrites a Fail or N/A you already set.
+        if (!ptAnswers[k] || !ptAnswers[k].s) ptAnswers[k] = { s: "ok", note: "" };
+        const row = document.querySelector(`.pt-item[data-k="${k}"]`);
+        if (row){ row.dataset.s = ptAnswers[k].s; row.classList.remove("missing"); }
+      });
+      updatePtProgress();
+      return;
+    }
+    const b = e.target.closest("[data-pts]");
+    if (!b) return;
+    const row = b.closest(".pt-item");
+    const k = row.dataset.k;
+    const prev = ptAnswers[k] || { s: "", note: "" };
+    // Tap the same answer twice to clear it.
+    const s = prev.s === b.dataset.pts ? "" : b.dataset.pts;
+    ptAnswers[k] = { s, note: s === "fail" ? prev.note : "" };
+    if (!s) delete ptAnswers[k];
+    row.dataset.s = s;
+    row.classList.remove("missing");
+    if (s === "fail"){ const n = row.querySelector(".pt-note"); n.value = ptAnswers[k].note || ""; setTimeout(() => n.focus(), 30); }
+    updatePtProgress();
+  });
+  document.getElementById("pt-checklist").addEventListener("input", (e) => {
+    const k = e.target.dataset.ptnote;
+    if (k && ptAnswers[k]) ptAnswers[k].note = e.target.value;
+  });
+
+  function setPtType(t){
+    ptType = t;
+    document.getElementById("pt-type-truck").classList.toggle("active", t === "truck");
+    document.getElementById("pt-type-equipment").classList.toggle("active", t === "equipment");
+    document.getElementById("pt-trailer-field").style.display = t === "truck" ? "" : "none";
+    document.getElementById("pt-meter-lbl").textContent = t === "truck" ? "Odometer (miles) *" : "Hour meter *";
+    if (t !== "truck") setPtTrailer(false, true);
+    populatePtVehiclePicker();
+    renderPtChecklist();
+  }
+  document.querySelectorAll("[data-pttype]").forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.pttype === ptType) return;
+    if (Object.keys(ptAnswers).length && !confirm("Switch to a different kind of machine? The checklist starts over.")) return;
+    ptAnswers = {};
+    ["pt-name","pt-unit","pt-meter"].forEach(id => { document.getElementById(id).value = ""; });
+    setPtType(btn.dataset.pttype);
+  }));
+
+  function setPtTrailer(on, skipRender){
+    ptTrailer = on;
+    document.getElementById("pt-trailer-no").classList.toggle("active", !on);
+    document.getElementById("pt-trailer-yes").classList.toggle("active", on);
+    document.getElementById("pt-trailer-name").style.display = on ? "" : "none";
+    if (!on){
+      PT_CHECKLISTS.trailer.items.forEach(([k]) => delete ptAnswers[k]);
+      document.getElementById("pt-trailer-name").value = "";
+    }
+    if (!skipRender) renderPtChecklist();
+  }
+  document.querySelectorAll("[data-pttrailer]").forEach(btn => btn.addEventListener("click", () => setPtTrailer(btn.dataset.pttrailer === "yes")));
+
+  function setPtSafe(v){
+    ptSafe = v;
+    document.querySelectorAll("[data-safe]").forEach(b => b.classList.toggle("active", (b.dataset.safe === "yes") === v && v !== null));
+  }
+  document.querySelectorAll("[data-safe]").forEach(btn => btn.addEventListener("click", () => setPtSafe(btn.dataset.safe === "yes")));
+
+  function populatePtVehiclePicker(){
+    const sel = document.getElementById("pt-vehicle");
+    const matches = vehiclesCache.filter(v => (v.type === "truck") === (ptType === "truck"));
+    sel.innerHTML = `<option value="">Not listed — I'll type it in</option>` +
+      matches.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`).join("");
+    sel.parentElement.style.display = matches.length ? "" : "none";
+  }
+  document.getElementById("pt-vehicle").addEventListener("change", () => {
+    const v = vehiclesCache.find(x => x.id === document.getElementById("pt-vehicle").value);
+    if (!v) return;
+    document.getElementById("pt-name").value = v.name || "";
+    document.getElementById("pt-unit").value = v.number || "";
+  });
+
+  // ---- photos ----
+  function renderPtPhotoGrid(){
+    const grid = document.getElementById("pt-photo-grid");
+    grid.querySelectorAll(".photo-thumb").forEach(el => el.remove());
+    const addBtn = grid.querySelector(".add-photo-btn");
+    ptPhotos.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "photo-thumb";
+      div.innerHTML = `<img src="${p.url || ''}">${p.uploading ? '<div class="uploading"><div class="spinner"></div></div>' : ''}<button class="rm" data-id="${p.id}">✕</button>`;
+      grid.insertBefore(div, addBtn);
+    });
+    grid.querySelectorAll(".rm").forEach(btn => btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const photo = ptPhotos.find(p => p.id === btn.dataset.id);
+      ptPhotos = ptPhotos.filter(p => p.id !== btn.dataset.id);
+      renderPtPhotoGrid();
+      if (photo && photo.storagePath){ try{ await storage.ref(photo.storagePath).delete(); }catch(err){ console.warn("photo delete failed", err); } }
+    }));
+  }
+  document.getElementById("pt-photo-input").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const f of files){
+      const photoId = uid("ph");
+      ptPhotos.push({ id: photoId, url: "", storagePath: "", uploading: true });
+      renderPtPhotoGrid();
+      try{
+        const blob = await resizeToBlob(f, 1400, 0.72);
+        const path = `pretrips/${ptReportId}/${photoId}.jpg`;
+        await storage.ref(path).put(blob);
+        const url = await storage.ref(path).getDownloadURL();
+        const idx = ptPhotos.findIndex(p => p.id === photoId);
+        if (idx > -1) ptPhotos[idx] = { id: photoId, url, storagePath: path, uploading: false };
+      }catch(err){
+        console.error("upload failed", err);
+        ptPhotos = ptPhotos.filter(p => p.id !== photoId);
+        alert("A photo failed to upload — check your connection and try again.");
+      }
+      renderPtPhotoGrid();
+    }
+    e.target.value = "";
+  });
+
+  // ---- open / submit ----
+  document.getElementById("btn-pretrip").addEventListener("click", () => {
+    if (!isConfigured) return;
+    openPretripSheet();
+  });
+
+  function openPretripSheet(){
+    ptReportId = uid("pt");
+    ptAnswers = {}; ptPhotos = []; ptTrailer = false;
+    setPtSafe(null);
+    // Default to whatever this person inspected last time — usually the same truck.
+    const last = ptMine[0];
+    ["pt-name","pt-unit","pt-meter","pt-notes"].forEach(id => { document.getElementById(id).value = ""; });
+    document.getElementById("pt-sign").value = currentName || "";
+    document.getElementById("pt-certify").checked = false;
+    setPtTrailer(false, true);
+    setPtType(last && last.machineType === "equipment" ? "equipment" : "truck");
+    if (last){
+      const sel = document.getElementById("pt-vehicle");
+      if (last.vehicleId && vehiclesCache.some(v => v.id === last.vehicleId)) sel.value = last.vehicleId;
+      document.getElementById("pt-name").value = last.machineName || "";
+      document.getElementById("pt-unit").value = last.unitNumber || "";
+    }
+    const lastEl = document.getElementById("pt-last");
+    if (last){
+      lastEl.style.display = "";
+      lastEl.textContent = "Your last pretrip: " + (last.machineName || "—") + " · " + ptWhen(last.createdAt) +
+        (last.failCount ? " · " + last.failCount + " failed" : " · all passed");
+    } else lastEl.style.display = "none";
+    renderPtPhotoGrid();
+    ptBackdrop.classList.add("show");
+    ptSheet.classList.add("show");
+    ptSheet.scrollTop = 0;
+  }
+
+  document.getElementById("btn-save-pretrip").addEventListener("click", async () => {
+    const name = document.getElementById("pt-name").value.trim();
+    const meter = document.getElementById("pt-meter").value.trim();
+    const sign = document.getElementById("pt-sign").value.trim();
+    if (!name){ document.getElementById("pt-name").focus(); alert("Pick or type the truck / machine you inspected."); return; }
+    if (!meter){ document.getElementById("pt-meter").focus(); alert(ptType === "truck" ? "Enter the odometer reading." : "Enter the hour meter reading."); return; }
+    if (ptTrailer && !document.getElementById("pt-trailer-name").value.trim()){ document.getElementById("pt-trailer-name").focus(); alert("Which trailer are you pulling?"); return; }
+
+    const items = ptAllItems();
+    const missing = items.filter(i => !ptAnswers[i.k] || !ptAnswers[i.k].s);
+    document.querySelectorAll(".pt-item").forEach(r => r.classList.toggle("missing", missing.some(m => m.k === r.dataset.k)));
+    if (missing.length){
+      const first = document.querySelector(`.pt-item[data-k="${missing[0].k}"]`);
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      alert(missing.length + " item" + (missing.length === 1 ? " hasn't" : "s haven't") + " been checked yet. They're marked in red.");
+      return;
+    }
+    const noNote = items.find(i => ptAnswers[i.k].s === "fail" && !(ptAnswers[i.k].note || "").trim());
+    if (noNote){
+      const n = document.querySelector(`[data-ptnote="${noNote.k}"]`);
+      if (n){ n.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => n.focus(), 300); }
+      alert("Add a short note on what's wrong with: " + noNote.label);
+      return;
+    }
+    if (ptSafe === null){ alert("Answer “Is it safe to drive?” before submitting."); return; }
+    if (!sign){ document.getElementById("pt-sign").focus(); alert("Type your name to sign the pretrip."); return; }
+    if (!document.getElementById("pt-certify").checked){ alert("Check the box confirming you did this inspection yourself."); return; }
+    if (ptPhotos.some(p => p.uploading)){ alert("A photo is still uploading — give it a second."); return; }
+
+    const btn = document.getElementById("btn-save-pretrip");
+    btn.disabled = true; btn.textContent = "Saving…";
+    const now = Date.now();
+    const answered = items.map(i => ({ k: i.k, label: i.label, sec: i.sec, s: ptAnswers[i.k].s, note: (ptAnswers[i.k].note || "").trim() }));
+    const failed = answered.filter(i => i.s === "fail");
+    const veh = vehiclesCache.find(v => v.id === document.getElementById("pt-vehicle").value);
+    const report = {
+      id: ptReportId,
+      machineType: ptType,
+      vehicleId: veh ? veh.id : "",
+      machineName: name,
+      unitNumber: document.getElementById("pt-unit").value.trim(),
+      year: veh ? (veh.year || "") : "",
+      vinLast4: veh ? (veh.vinLast4 || "") : "",
+      meter: meter,
+      trailer: ptTrailer,
+      trailerName: ptTrailer ? document.getElementById("pt-trailer-name").value.trim() : "",
+      items: answered,
+      failCount: failed.length,
+      failedLabels: failed.map(i => i.label),
+      safeToOperate: ptSafe,
+      notes: document.getElementById("pt-notes").value.trim(),
+      photos: ptPhotos.filter(p => !p.uploading),
+      signedName: sign,
+      inspectedByName: actorLabel(),
+      inspectedByEmail: (currentUser && currentUser.email) || "",
+      inspectedByUid: (currentUser && currentUser.uid) || "",
+      dayKey: ptDayKey(now),
+      reviewed: false,
+      createdAt: now,
+      updatedAt: now
+    };
+    try{
+      await db.collection("pretrips").doc(report.id).set(report);
+    }catch(err){
+      console.error(err);
+      btn.disabled = false; btn.textContent = "Submit Pretrip";
+      alert("Couldn't save the pretrip — check your connection and try again.");
+      return;
+    }
+    btn.disabled = false; btn.textContent = "Submit Pretrip";
+    closePretripSheet();
+    ptMine.unshift(report);
+    if (can.useShop()){ ptCache.unshift(report); renderPretripList(); updateShopBadge(); }
+    updatePretripButton();
+    if (ptSafe === false) alert("Pretrip saved. You marked this NOT safe to drive — don't take it out. Let your supervisor know, and file a Maintenance Request so the shop can fix it.");
+    else showToast(failed.length ? "Pretrip saved — " + failed.length + " failed item" + (failed.length === 1 ? "" : "s") + " recorded" : "Pretrip saved ✓ All passed");
+  });
+
+  // The button turns to "✓ Pretrip" once you've done one today.
+  function updatePretripButton(){
+    const b = document.getElementById("btn-pretrip");
+    const doneToday = ptMine.some(r => r.dayKey === ptDayKey());
+    b.classList.toggle("done", doneToday);
+    b.textContent = doneToday ? "✓ Pretrip" : "🚚 Pretrip";
+  }
+
+  async function loadMyPretrips(){
+    if (!isConfigured || !currentUser) return;
+    try{
+      const snap = await db.collection("pretrips").where("inspectedByUid", "==", currentUser.uid).get();
+      ptMine = snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+    }catch(err){ console.warn("load my pretrips failed", err); ptMine = []; }
+    updatePretripButton();
+  }
+
+  // ---- shop / office view ----
+  async function loadPretrips(){
+    if (!isConfigured || !can.useShop()) return;
+    pretripListEl.innerHTML = `<div class="loading-row"><div class="spinner"></div>Loading pretrips…</div>`;
+    try{
+      const snap = await db.collection("pretrips").orderBy("createdAt","desc").limit(500).get();
+      ptCache = snap.docs.map(d => d.data());
+    }catch(err){
+      console.error(err);
+      pretripListEl.innerHTML = `<div class="empty"><div class="icon">⚠</div><h3>Couldn't load pretrips</h3><p>Check your connection and try again.</p></div>`;
+      return;
+    }
+    renderPretripList();
+    updateShopBadge();
+  }
+
+  document.querySelectorAll("[data-ptfilter]").forEach(btn => btn.addEventListener("click", () => {
+    currentPtFilter = btn.dataset.ptfilter;
+    document.querySelectorAll("[data-ptfilter]").forEach(b => b.classList.toggle("active", b === btn));
+    renderPretripList();
+  }));
+  document.getElementById("pt-search").addEventListener("input", renderPretripList);
+
+  function ptResultPills(r){
+    let html = "";
+    if (r.safeToOperate === false) html += `<span class="pill pt-unsafe">NOT SAFE</span>`;
+    html += r.failCount ? `<span class="pill pt-fail">${r.failCount} failed</span>` : `<span class="pill pt-pass">✓ All passed</span>`;
+    if (r.reviewed) html += `<span class="pill pt-reviewed">Reviewed</span>`;
+    if (r.trailer) html += `<span class="pill photos">+ ${escapeHtml(r.trailerName || "Trailer")}</span>`;
+    if (r.photos && r.photos.length) html += `<span class="pill photos">📷 ${r.photos.length}</span>`;
+    return html;
+  }
+
+  function ptCardHtml(r){
+    const idLine = [r.unitNumber ? "Unit " + r.unitNumber : "", r.meter ? r.meter + (r.machineType === "truck" ? " mi" : " hrs") : ""].filter(Boolean).map(escapeHtml).join(" · ");
+    const fails = (r.failedLabels || []).join(", ");
+    return `
+      <div class="job-card ${ptNeedsReview(r) ? "pt-flag" : ""}" data-ptid="${r.id}">
+        <div class="row1"><div>
+          <div class="subdiv">${r.machineType === "equipment" ? "🚜 Equipment" : "🚛 Truck"} · Pretrip</div>
+          <div class="addr">${escapeHtml(r.machineName || "(unnamed)")}</div>
+          ${idLine ? `<div class="lot">${idLine}</div>` : ""}
+        </div></div>
+        <div class="stats">${ptResultPills(r)}</div>
+        ${fails ? `<div class="symptoms">Failed: ${escapeHtml(fails.length > 160 ? fails.slice(0,160) + "…" : fails)}</div>` : ""}
+        <div class="date">By ${escapeHtml(r.signedName || r.inspectedByName || "someone")} · ${ptWhen(r.createdAt)}</div>
+      </div>`;
+  }
+
+  function renderPretripList(){
+    if (!pretripListEl) return;
+    const review = ptCache.filter(ptNeedsReview).length;
+    const today = ptCache.filter(r => r.dayKey === ptDayKey()).length;
+    document.getElementById("pttab-review").textContent = "Needs Review" + (review ? " (" + review + ")" : "");
+    document.getElementById("pttab-today").textContent = "Today" + (today ? " (" + today + ")" : "");
+    document.getElementById("shoptab-pretrips").textContent = "📋 Pretrips" + (review ? " (" + review + ")" : "");
+    document.getElementById("pt-export-row").style.display = can.isManager() ? "" : "none";
+
+    const q = (document.getElementById("pt-search").value || "").toLowerCase().trim();
+    let list = ptCache.filter(r => currentPtFilter === "review" ? ptNeedsReview(r)
+                                 : currentPtFilter === "today" ? r.dayKey === ptDayKey() : true);
+    if (q){
+      list = list.filter(r => [r.machineName, r.unitNumber, r.trailerName, r.signedName, r.inspectedByName, (r.failedLabels||[]).join(" ")]
+        .some(v => (v||"").toLowerCase().includes(q)));
+    }
+    if (currentPtFilter === "review") list.sort((a,b) => (a.safeToOperate === false ? 0 : 1) - (b.safeToOperate === false ? 0 : 1) || (b.createdAt||0) - (a.createdAt||0));
+
+    if (!list.length){
+      const msg = q ? ["No matches", "Try a different search."]
+        : currentPtFilter === "review" ? ["Nothing to review", "No failed items on any pretrip. 🎉"]
+        : currentPtFilter === "today" ? ["No pretrips yet today", "They'll show up here as the crew submits them."]
+        : ["No pretrips yet", "The crew fills them out with the Pretrip button."];
+      pretripListEl.innerHTML = `<div class="empty"><div class="icon">📋</div><h3>${msg[0]}</h3><p>${msg[1]}</p></div>`;
+      return;
+    }
+    pretripListEl.innerHTML = list.map(ptCardHtml).join("");
+    pretripListEl.querySelectorAll("[data-ptid]").forEach(card => card.addEventListener("click", () => {
+      const r = ptCache.find(x => x.id === card.dataset.ptid); if (r) openPtDetail(r);
+    }));
+  }
+
+  function pretripsForVehicle(v){
+    return ptCache.filter(r => r.vehicleId ? r.vehicleId === v.id : (r.machineName||"").toLowerCase() === (v.name||"").toLowerCase());
+  }
+
+  function openPtDetail(r){
+    document.getElementById("pt-detail-title").textContent = "Pretrip — " + (r.machineName || "");
+    const failed = (r.items || []).filter(i => i.s === "fail");
+    const idBits = [r.year, r.unitNumber ? "Unit " + r.unitNumber : "", r.vinLast4 ? "VIN ••" + r.vinLast4 : "", r.meter ? r.meter + (r.machineType === "truck" ? " mi" : " hrs") : ""].filter(Boolean).map(escapeHtml).join(" · ");
+    let html = `<div class="detail-hero"><div class="subdiv">${r.machineType === "equipment" ? "🚜 Equipment" : "🚛 Truck"}</div>
+      <div class="addr">${escapeHtml(r.machineName || "")}</div>${idBits ? `<div class="lot">${idBits}</div>` : ""}</div>
+      <div class="stats" style="margin-bottom:14px;">${ptResultPills(r)}</div>`;
+    html += `<div class="maint-detail">
+      <div class="k">Inspected by</div><div class="v">${escapeHtml(r.signedName || r.inspectedByName || "—")}${r.inspectedByEmail ? " · " + escapeHtml(r.inspectedByEmail) : ""}</div>
+      <div class="k">When</div><div class="v">${escapeHtml(new Date(r.createdAt).toLocaleString())}</div>
+      <div class="k">Safe to operate?</div><div class="v" style="color:${r.safeToOperate === false ? "var(--warn)" : "var(--turf)"};">${r.safeToOperate === false ? "NO — marked not safe to drive" : "Yes"}</div>
+      ${r.trailer ? `<div class="k">Trailer</div><div class="v">${escapeHtml(r.trailerName || "Yes")}</div>` : ""}
+      ${r.notes ? `<div class="k">Notes</div><div class="v">${escapeHtml(r.notes)}</div>` : ""}
+    </div>`;
+    if (failed.length){
+      html += `<div class="section-lbl">Failed items (${failed.length})</div><ul class="pt-fail-list">` +
+        failed.map(i => `<li><b>${escapeHtml(i.label)}</b>${escapeHtml(i.note || "")}</li>`).join("") + `</ul>`;
+    }
+    if (r.photos && r.photos.length){
+      html += `<div class="section-lbl">Photos</div><div class="detail-photo-grid" style="margin-bottom:14px;">` +
+        r.photos.map(p => `<div class="photo-thumb"><img src="${escapeHtml(p.url)}" data-src="${escapeHtml(p.url)}" style="cursor:pointer;"></div>`).join("") + `</div>`;
+    }
+    const groups = {};
+    (r.items || []).forEach(i => { (groups[i.sec] = groups[i.sec] || []).push(i); });
+    html += `<div class="pt-all"><details><summary>Full checklist (${(r.items||[]).length} items)</summary>` +
+      Object.keys(groups).map(sec => `<div class="section-lbl" style="margin-top:12px;">${escapeHtml(sec)}</div>` +
+        groups[sec].map(i => `<div class="r"><span>${escapeHtml(i.label)}</span><span class="s-${i.s}">${PT_S_LABEL[i.s] || "—"}</span></div>`).join("")).join("") +
+      `</details></div>`;
+
+    if (can.useShop()){
+      html += `<div class="field"><label>Shop review notes</label><textarea id="pt-review-notes" rows="3" placeholder="What you checked or fixed (optional)">${escapeHtml(r.reviewNotes || "")}</textarea></div>`;
+      if (r.reviewed){
+        html += `<div class="hint" style="margin-bottom:8px;">Reviewed${r.reviewedByName ? " by " + escapeHtml(r.reviewedByName) : ""}${r.reviewedAt ? " on " + new Date(r.reviewedAt).toLocaleDateString() : ""}.</div>
+          <button class="btn btn-ghost btn-block" id="btn-pt-unreview">Mark Not Reviewed</button>`;
+      } else if (r.failCount || r.safeToOperate === false){
+        html += `<button class="btn btn-primary btn-block" id="btn-pt-review">✓ Mark Reviewed</button>`;
+      }
+      html += `<button class="btn btn-ghost btn-block" id="btn-pt-savenotes" style="margin-top:8px;">Save Notes</button>`;
+    }
+    if (can.isManager()) html += `<button class="btn btn-danger btn-block" id="btn-pt-delete" style="margin-top:12px;">Delete Pretrip</button>`;
+
+    const body = document.getElementById("pt-detail-body");
+    body.innerHTML = html;
+    body.querySelectorAll("img[data-src]").forEach(img => img.addEventListener("click", () => {
+      document.getElementById("lb-img").src = img.dataset.src;
+      document.getElementById("lightbox").classList.add("show");
+    }));
+    const notes = () => ((document.getElementById("pt-review-notes") || {}).value || "").trim();
+    const rv = body.querySelector("#btn-pt-review");
+    if (rv) rv.addEventListener("click", () => updatePretrip(r.id, { reviewed: true, reviewedByName: actorLabel(), reviewedAt: Date.now(), reviewNotes: notes() }, "Marked reviewed ✓"));
+    const urv = body.querySelector("#btn-pt-unreview");
+    if (urv) urv.addEventListener("click", () => updatePretrip(r.id, { reviewed: false, reviewedByName: "", reviewedAt: 0, reviewNotes: notes() }, "Back in Needs Review"));
+    const sn = body.querySelector("#btn-pt-savenotes");
+    if (sn) sn.addEventListener("click", () => updatePretrip(r.id, { reviewNotes: notes() }, "Notes saved"));
+    const del = body.querySelector("#btn-pt-delete");
+    if (del) del.addEventListener("click", async () => {
+      if (!confirm("Delete this pretrip report? This can't be undone.")) return;
+      try{ await db.collection("pretrips").doc(r.id).delete(); }
+      catch(err){ console.error(err); alert("Couldn't delete — check your connection and try again."); return; }
+      ptCache = ptCache.filter(x => x.id !== r.id);
+      closePtDetail(); renderPretripList(); updateShopBadge(); showToast("Pretrip deleted");
+    });
+    ptDetailBackdrop.classList.add("show");
+    ptDetailSheet.classList.add("show");
+  }
+
+  async function updatePretrip(id, changes, toast){
+    changes.updatedAt = Date.now();
+    try{ await db.collection("pretrips").doc(id).update(changes); }
+    catch(err){ console.error(err); alert("Couldn't update — check your connection and try again."); return; }
+    const r = ptCache.find(x => x.id === id); if (r) Object.assign(r, changes);
+    closePtDetail(); renderPretripList(); updateShopBadge(); showToast(toast);
+  }
+
+  document.getElementById("btn-export-pretrips").addEventListener("click", () => {
+    const rows = [["Date","Time","Type","Truck / Machine","Unit #","Meter","Trailer","Result","Safe to operate","Failed items","Fail notes","Notes","Signed by","Reviewed by"]];
+    ptCache.slice().sort((a,b) => (a.createdAt||0) - (b.createdAt||0)).forEach(r => {
+      const d = new Date(r.createdAt);
+      const failed = (r.items||[]).filter(i => i.s === "fail");
+      rows.push([d.toLocaleDateString(), d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}),
+        r.machineType === "equipment" ? "Equipment" : "Truck", r.machineName, r.unitNumber, r.meter,
+        r.trailer ? (r.trailerName || "Yes") : "", r.failCount ? r.failCount + " failed" : "All passed",
+        r.safeToOperate === false ? "NO" : "Yes", failed.map(i => i.label).join("; "),
+        failed.map(i => i.label + ": " + i.note).join("; "), r.notes, r.signedName || r.inspectedByName,
+        r.reviewed ? (r.reviewedByName || "Yes") : ""]);
+    });
+    downloadCsv("pretrips-" + ptDayKey() + ".csv", rows);
+  });
+
+  // Shop tab badge counts open maintenance requests + pretrips needing review.
+  // Red if anything is down or marked not safe.
+  function updateShopBadge(){
+    const open = maintCache.filter(r => r.status !== "done");
+    const down = open.some(r => r.urgency === "down");
+    const ptReview = ptCache.filter(ptNeedsReview);
+    const unsafe = ptReview.some(r => r.safeToOperate === false);
+    const total = open.length + ptReview.length;
+    const badge = document.getElementById("shop-tab-badge");
+    badge.textContent = total ? String(total) : "";
+    badge.classList.toggle("hidden-by-role", !total);
+    badge.style.background = (down || unsafe) ? "var(--warn)" : "var(--hauler)";
   }
 
   // ---------------- Init ----------------

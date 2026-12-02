@@ -110,6 +110,17 @@ service cloud.firestore {
       allow delete:         if isManager();
     }
 
+    // Pretrip inspections — every assigned role can submit one (signed as
+    // themselves) and read their own; Shop (managers + mechanics) reads all
+    // and marks them reviewed; only managers delete.
+    match /pretrips/{reportId} {
+      allow read:   if canShop() || (signedIn() && resource.data.inspectedByUid == request.auth.uid);
+      allow create: if (hasAccess() || canGrade()) && request.resource.data.inspectedByUid == request.auth.uid
+                    && request.resource.data.size() <= 40;
+      allow update: if canShop() && request.resource.data.size() <= 40;
+      allow delete: if isManager();
+    }
+
     match /users/{uid} {
       // A user can read their own role; managers can read everyone (crew list).
       allow get:  if signedIn() && (request.auth.uid == uid || isManager());
